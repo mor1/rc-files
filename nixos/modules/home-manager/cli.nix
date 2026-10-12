@@ -2,6 +2,14 @@
   home.packages =
     with pkgs;
     let
+      handlr_regex_0_12_1_pkgs = import (builtins.fetchGit {
+        # Descriptive name to make the store path easier to identify
+        name = "my-old-revision";
+        url = "https://github.com/NixOS/nixpkgs/";
+        ref = "refs/heads/nixpkgs-unstable";
+        rev = "e6f23dc08d3624daab7094b701aa3954923c6bbb";
+      }) { inherit (pkgs) system; };
+
       cli = [
         # compendium # strace but better ux
         # headson # https://github.com/kantord/headson
@@ -21,7 +29,7 @@
         get_iplayer # download from iPlayer
         ghostscript # ps etc
         gocryptfs # encrypted filesystem image support, replaces `cryfs'
-        handlr # manage XDG Open mappings
+        handlr_regex_0_12_1_pkgs.handlr-regex # manage XDG Open mappings
         himalaya # manage emails
         html-tidy # tidy HTML
         htmlq # `jq` for HTNL
@@ -86,8 +94,8 @@
         sudo-rs # memory-safe `sudo`
         uutils-coreutils-noprefix # replaces GNU `coreutils`
         uutils-findutils # replaces GNU `findutils`
-        viddy # better watch
-        watchexec
+        viddy # better `watch`
+        watchexec # better `inotify`
       ];
     in
     cli ++ nu_posix;
