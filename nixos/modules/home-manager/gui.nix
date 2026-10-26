@@ -83,6 +83,7 @@
         imgapp = "imv.desktop";
         imgs = [
           "image/heic"
+          "image/heif"
           "image/jpeg"
           "image/jpg"
           "image/png"

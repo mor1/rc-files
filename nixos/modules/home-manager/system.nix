@@ -5,7 +5,7 @@
     exfatprogs
     gnupg
     hdparm
-    localsend # cross-platform airdrop
+    # localsend # cross-platform airdrop
     maestral # dropbox client
     pciutils
     smartmontools

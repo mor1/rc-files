@@ -126,15 +126,9 @@ in
   };
 
   boot = {
-    initrd = {
-      systemd.enable = true;
-      luks.devices = {
-        cryptroot = {
-          device = "${root_partition}";
-          preLVM = true;
-          allowDiscards = true;
-        };
-      };
+    initrd.luks.devices.cryptroot = {
+      device = "${root_partition}";
+      allowDiscards = true;
     };
 
     loader = {
