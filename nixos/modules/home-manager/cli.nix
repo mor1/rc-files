@@ -69,6 +69,7 @@
         # flash # fast inotify replacement, https://github.com/sage-scm/flash/
 
         bat # better cat
+        bat-extras.batdiff
         bottom # btm ~ better top, htop, etc
         broot # interactive directory navigation
         bttf # better date
@@ -82,7 +83,7 @@
         eza # improved `ls`
         fd # `find` replacement
         fend # better CLI calculator
-        glances # another better `top`, at a glance
+        # glances # another better `top`, at a glance # INSECURE dependency python314Packages.python-jose
         gptman # GPT partition manager
         hexyl # hex pretty printer
         htop # graphical top

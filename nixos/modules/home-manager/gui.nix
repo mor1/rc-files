@@ -30,7 +30,7 @@
 
         cryptor # gocryptfs gui
         fclones-gui # GUI for `fclones` duplicate filefinder
-        keybase-gui # keybase
+        # keybase-gui # keybase # INSECURE 6.6.3 vendored Chrome
         nemo-with-extensions # nautilus but for cinnamon; better?
       ];
 
@@ -136,6 +136,8 @@
     firefox = {
       enable = true;
       configPath = "${config.xdg.configHome}/mozilla/firefox";
+
+      # identity.fxaccounts.enabled  = false;
     };
 
     rio = {

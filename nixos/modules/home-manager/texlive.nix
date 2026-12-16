@@ -85,6 +85,7 @@
             ifoddpage
             iftex
             jknapltx
+            lastpage
             latexmk
             lineno
             lipsum

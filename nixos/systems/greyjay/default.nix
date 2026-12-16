@@ -327,6 +327,7 @@ in
           ];
 
           exclude = [
+            "/home/**/.gvfs/"
             "/home/**/.venv/"
             "/home/**/__pycache__"
             "/home/**/node_modules/"

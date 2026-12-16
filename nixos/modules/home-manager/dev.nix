@@ -38,7 +38,7 @@
       python_tools = [
         # basedpyright # typechecking lsp
         marimo # jupyter replacement
-        python313 # the current thing
+        python315 # the current thing
         ruff # moar lsp and formatter
         # ty # typechecking lsp
         uv # packaging sanity
