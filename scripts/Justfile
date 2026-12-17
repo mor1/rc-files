@@ -1,0 +1,138 @@
+set default-list := true
+set fallback
+
+PWD := env("PWD")
+BACKEND := env("LATEXMK_BACKEND", "lualatex")
+DROPPINGS := "*.run.xml *.xdv *.fls _region_.tex *.out *.aux *.bbl"
+
+latex := "latexmk -" + BACKEND
+
+
+# build a LETTER TEX
+[no-cd]
+[group('building')]
+letter target:
+    #! /usr/bin/env bash
+    set -euxo pipefail
+    in={{file_stem(target)}}
+    pandoc \
+        --template cucl-letter-header.latex \
+        --from=markdown+smart+tex_math_dollars -Vpapersize=a4 \
+        -o ${in}.tex ${in}.md
+    sed -i -E '/^\\((begin|end)\{figure|caption\{signature\})/d' ${in}.tex
+    sed -i -E 's/^\\pandocbounded\{(.*)\}/\1/' ${in}.tex
+    {{latex}} ${in}.tex
+
+
+# build, rinse, repeat
+[no-cd]
+[group('watching')]
+watch action target:
+    if [[ -s "{{file_stem(target)}}.typ" ]]; then \
+      just watch-typ {{action}} {{target}}; \
+    else \
+      just watch-tex {{action}} {{target}}; \
+    fi
+
+# build, rinse, repeat typst
+[no-cd]
+[group('watching')]
+watch-typ action target:
+    typst watch {{file_stem(target)}}.typ
+
+# build, rinse, repeat latex
+[no-cd]
+[group('watching')]
+watch-tex action target:
+    watchexec --debounce 5sec just {{action}} {{file_stem(target)}}.tex
+
+# make a TEX from an MD
+[no-cd]
+[group('building')]
+tex-md target:
+    #! /usr/bin/env -S bash -x
+    if [[ -s "{{file_stem(target)}}.md" ]]; then
+      pandoc --standalone --to=latex -o {{file_stem(target)}}.tex {{file_stem(target)}}.md
+    fi
+
+# make a PDF from a MD via `pandoc` and `typst`
+[no-cd]
+[group('building')]
+pdf-md target:
+    #! /usr/bin/env bash
+    set -euxo pipefail
+    in={{file_stem(target)}}
+    pandoc \
+        --from markdown --wrap=none \
+        --to pdf --pdf-engine=typst \
+        -Vmainfont='Atkinson Hyperlegible Next' \
+        -o ${in}.pdf ${in}.md
+
+# make a PDF from a TEX
+[no-cd]
+[group('building')]
+pdf-tex target:
+    {{latex}} {{file_stem(target)}}.tex
+
+# make a PDF from a TYP
+[no-cd]
+[group('building')]
+pdf-typ target:
+    typst compile {{file_stem(target)}}.typ
+
+# make a PDF
+[no-cd]
+[group('building')]
+pdf target:
+  #!/usr/bin/env bash
+  set -euxo pipefail
+  stem={{file_stem(target)}}
+  if [[ -s "${stem}.typ" ]]; then
+    just pdf-typ ${stem}.typ
+  elif [[ -s "${stem}.md" ]]; then
+    just pdf-md ${stem}.md
+  else
+    just pdf-tex ${stem}.tex
+  fi
+
+# clean outputs
+[no-cd]
+[group('cleaning')]
+clean target:
+    just clean-tex {{target}}
+    just clean-typ {{target}}
+
+# clean MD outputs
+[no-cd]
+[group('cleaning')]
+clean-md target: (clean target)
+    rm -f {{file_stem(target)}}.tex
+
+# clean TEX outputs
+[no-cd]
+[group('cleaning')]
+clean-tex target:
+    {{latex}} -C {{file_stem(target)}}.tex
+
+# clean TYPST outputs
+[no-cd]
+[group('cleaning')]
+clean-typ target:
+    : {{target}}
+
+# completely clean outputs
+[no-cd]
+[group('cleaning')]
+distclean target: (clean target)
+    rm -f {{DROPPINGS}}
+
+# clean all outputs
+[no-cd]
+[group('cleaning')]
+clean-all:
+    for f in *.md *.tex; do just clean $f ; done
+
+# view output
+[no-cd]
+view target:
+    handlr open {{file_stem(target)}}.pdf
