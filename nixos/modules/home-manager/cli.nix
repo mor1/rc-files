@@ -83,7 +83,7 @@
         eza # improved `ls`
         fd # `find` replacement
         fend # better CLI calculator
-        # glances # another better `top`, at a glance # INSECURE dependency python314Packages.python-jose
+        glances # another better `top`, at a glance # INSECURE dependency python314Packages.python-jose
         gptman # GPT partition manager
         hexyl # hex pretty printer
         htop # graphical top
