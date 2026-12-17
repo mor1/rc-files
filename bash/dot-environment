@@ -70,11 +70,16 @@ SHOST=${LHOST%%.*}
 export CDPATH KERNEL LHOST PLATFORM SHOST
 
 [[ $(which foot 2> /dev/null) ]] || export TERM=xterm
-[[ $(which bat 2> /dev/null) ]] && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-PAGER="less -FRXi"
+[[ $(which bat 2> /dev/null) ]] && export MANPAGER="\bat -plman"
+PAGER="\less -FRXi"
 BAT_PAGER=$PAGER
 MANROFFOPT="-c"
 export PAGER BAT_PAGER MANROFFOPT
+
+alias bathelp='bat -plhelp'
+bahelp() {
+  "$@" --help 2>&1 | bathelp
+}
 
 LANG="en_GB.UTF-8"
 LANGUAGE="en_GB.UTF-8"
